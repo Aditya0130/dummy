@@ -1,8 +1,37 @@
+"use client";
+import { Button, usePolarisContext } from "@contentstack/polaris-core";
 import Image from "next/image";
+import { useState, useEffect } from "react";
 
 export default function Home() {
+  const [studentData, setStudentData] = useState({
+    name: "Aditya",
+    age: 21,
+    email: "aditya@gmail.com",
+  });
+  usePolarisContext({
+    payload: {
+      studentData,
+    },
+    module: "polaris-core",
+  });
+
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setStudentData({
+        name: "Atharv",
+        age: 20,
+        email: "atharv@gmail.com",
+      });
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+  
   return (
     <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
+      <Button onClick={() => alert("Hello!")}>Hello World</Button>
       <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
         <Image
           className="dark:invert"
